@@ -21,7 +21,12 @@ jobs:
       - name: Export iOS Xcode Project
         run: |
           mkdir -p vipera/build/ios
-          godot --headless --path vipera --export-debug "iOS" build/ios/vipera.ipa || true
+          godot --headless --verbose --path vipera --export-debug "iOS" build/ios/vipera.ipa || true
+          ls -la vipera/build/ios
+          if [ ! -f "vipera/build/ios/vipera.xcodeproj/project.pbxproj" ]; then
+            echo "HATA: vipera.xcodeproj olusturulamadi! Yukaridaki Godot export logunu kontrol edin."
+            exit 1
+          fi
 
       - name: Build Unsigned IPA
         run: |
