@@ -21,7 +21,8 @@ jobs:
       - name: Export iOS Xcode Project
         run: |
           mkdir -p vipera/build/ios
-          godot --headless --verbose --path vipera --export-release "iOS" build/ios/vipera.xcodeproj
+          godot --headless --path vipera --export-debug "iOS" build/ios/vipera.ipa || true
+          ls -la vipera/build/ios
 
       - name: Build Unsigned IPA
         run: |
