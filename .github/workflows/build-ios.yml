@@ -18,13 +18,24 @@ jobs:
           use-dotnet: false
           include-templates: true
 
-      - name: Import Assets and Export iOS Xcode Project
+      - name: Export iOS Xcode Project
         run: |
           godot --headless --path vipera --import
           mkdir -p vipera/build/ios
           godot --headless --verbose --path vipera --export-debug "iOS" build/ios/vipera.ipa || true
+          echo "--- build/ios icerigi ---"
           ls -la vipera/build/ios
-          ls -la vipera/build/ios/vipera.xcodeproj || true
+          test -f vipera/build/ios/vipera.xcodeproj/project.pbxproj
+
+      - name: Replace App Icons in Xcode Project
+        run: |
+          ICON_SRC="vipera/icon.png"
+          if [ -f "" ]; then
+            find vipera/build/ios -path "*AppIcon.appiconset/*.png" | while read -r target_png; do
+              cp "" ""
+              sips -Z 1024 "" >/dev/null 2>&1 || true
+            done
+          fi
 
       - name: Build Unsigned IPA
         run: |
