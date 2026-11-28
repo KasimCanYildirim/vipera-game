@@ -22,14 +22,13 @@ jobs:
         run: |
           mkdir -p vipera/build/ios
           godot --headless --path vipera --export-debug "iOS" build/ios/vipera.ipa || true
-          ls -la vipera/build/ios
 
       - name: Build Unsigned IPA
         run: |
           cd vipera/build/ios
-          xcodebuild -project vipera.xcodeproj -scheme vipera -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          xcodebuild -project vipera.xcodeproj -scheme vipera -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p Payload
-          cp -r build/Release-iphoneos/*.app Payload/
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r vipera.ipa Payload
 
       - name: Upload IPA Artifact
